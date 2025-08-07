@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Taxi Park</title>
+</head>
+<body>
+    <h1>Orders</h1>
+    <ul>
+        {% for order in orders %}
+            <li>{{ order.order_address }} - {{ order.price }} - {{ order.order_distance }}</li>
+        {% endfor %}
+    </ul>
+
+    <h1>Drivers</h1>
+    <ul>
+        {% for driver in drivers %}
+            <li>{{ driver.driver_name }} | Car: {{ driver.car_number }} | Order: {{ driver.order.order_address }}</li>
+        {% endfor %}
+    </ul>
+<h1>Buyurtmalar ro'yxati</h1>
+<ul>
+    {% for order in orders %}
+        <li>{{ order.name }} - {{ order.phone }}</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'add_order' %}">Yangi yo‘lovchi qo‘shish</a>
+
+<h1>Haydovchilar ro'yxati</h1>
+<ul>
+    {% for driver in drivers %}
+        <li>{{ driver.name }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'add_driver' %}">Add Driver</a><br>
+<a href="{% url 'add_order' %}">Add Order</a>
+</body>
+</html>
+
